@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Leitstelle 112 – Version 2.0 Alpha</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">112</div><div><strong>LEITSTELLE</strong><small>OPERATIONS CENTER · V2.0 ALPHA</small></div></div>
+    <div class="balances">
+      <span class="balance"><span class="coin elo">E</span><b id="elos">2.500</b><small>ELOS</small></span>
+      <span class="balance"><span class="coin sirene">S</span><b id="sirenen">5</b><small>SIRENEN</small></span>
+      <span class="balance"><span class="rank-dot"></span><b id="rank">Feuerwehrmann-Anwärter</b></span>
+    </div>
+    <button id="soundToggle" class="icon-btn" title="Ton ein/aus" aria-label="Ton ein/aus">🔊</button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="nav active" data-tab="leitstelle">▦ <span>Leitstelle</span></button>
+      <button class="nav" data-tab="karte">⌖ <span>Einsatzkarte</span></button>
+      <button class="nav" data-tab="wachen">⌂ <span>Wachen</span></button>
+      <button class="nav" data-tab="flotte">▤ <span>Fahrzeuge</span></button>
+      <button class="nav" data-tab="personal">♙ <span>Personal</span></button>
+      <button class="nav" data-tab="aufgaben">◇ <span>Aufgaben & Erfolge</span></button>
+      <button class="nav" data-tab="statistik">▥ <span>Statistik</span></button>
+      <div class="sidebar-bottom"><span class="live-dot"></span> System online <small>Lokaler Teststand</small></div>
+    </aside>
+
+    <main class="main">
+      <section id="tab-leitstelle" class="tab-panel active">
+        <div class="page-heading"><div><p class="eyebrow">OPERATIONSÜBERSICHT</p><h1>Leitstelle</h1><p class="muted">Alle Kräfte. Eine Lage. Volle Kontrolle.</p></div><div class="clock-card"><span id="gameClock">08:00</span><small>SIMULIERTE TAGESZEIT</small></div></div>
+        <div class="metric-grid">
+          <article class="metric"><small>Aktive Einsätze</small><strong id="activeCount">0</strong><span>laufende Lagen</span></article>
+          <article class="metric"><small>Verfügbare Fahrzeuge</small><strong id="availableCount">0</strong><span>einsatzbereit</span></article>
+          <article class="metric"><small>Erfahrungspunkte</small><strong id="xp">0 EP</strong><span>dein Fortschritt</span></article>
+          <article class="metric"><small>Bevölkerungsansehen</small><strong id="reputation">75 %</strong><span>regionale Zufriedenheit</span></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">DISPOSITION</p><h2>Aktuelle Einsätze</h2></div><button class="primary" id="newIncident">＋ Einsatz erzeugen</button></div>
+            <div id="incidentList" class="incident-list"><div class="empty">Noch keine Einsätze. Die Lage ist ruhig.</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">NOTRUFANNAHME</p><h2>Notrufzentrale</h2></div><span class="pill green">Bereit</span></div>
+            <div class="call-card"><div class="call-icon">☎</div><div><b>Notruf simulieren</b><p class="muted">Nimm einen Anruf an, frage Details ab und erstelle daraus einen Einsatz.</p></div></div>
+            <button class="secondary full" id="takeCall">Eingehenden Notruf annehmen</button>
+            <div id="callResult" class="call-result">Keine offenen Notrufe.</div>
+            <div class="divider"></div>
+            <div class="panel-head"><div><p class="eyebrow">AUTOMATISIERUNG</p><h2>Einsatzgenerator</h2></div><label class="switch"><input id="autoIncidents" type="checkbox"><span></span></label></div>
+            <label class="field-label" for="interval">Intervall</label>
+            <select id="interval"><option value="60">1 Minute (Test)</option><option value="180">3 Minuten</option><option value="300" selected>5 Minuten</option><option value="600">10 Minuten</option></select>
+            <p class="tiny muted">Automatische Einsätze können jederzeit pausiert werden.</p>
+          </article>
+        </div>
+        <div class="content-grid lower">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">FUNKVERKEHR</p><h2>Letzte Meldungen</h2></div><span class="pill">BOS-FMS</span></div><div id="radioLog" class="radio-log"><div class="log-row"><b>08:00</b><span>Leitstelle betriebsbereit.</span></div></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">DISPONENT</p><h2>Leitstellenbetrieb</h2></div></div><p class="muted">In dieser Alpha-Version sind Anrufannahme, Alarmierung, Funkmeldungen und die lokale Einsatzsimulation als Grundgerüst enthalten.</p><div class="mini-stats"><span>Arbeitsplätze <b>1 / 2</b></span><span>Schicht <b>Frühdienst</b></span><span>Wetter <b id="weather">Klar</b></span></div></article>
+        </div>
+      </section>
+
+      <section id="tab-karte" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">REGIONALE LAGE</p><h1>Einsatzkarte</h1><p class="muted">Schematische Testkarte – Routing und Live-Kartendaten folgen als eigener Integrationsschritt.</p></div><button class="primary" id="placeStation">＋ Wache bauen</button></div>
+        <div class="map-wrap"><div class="map-grid"></div><svg class="roads" viewBox="0 0 1000 600" preserveAspectRatio="none"><path d="M-20 440 C180 350 190 190 380 230 S650 400 1020 120"/><path d="M70 -20 C180 130 300 160 420 600"/><path d="M520 -20 C490 140 700 180 1020 360"/><path d="M-20 150 C200 210 430 90 1020 210"/></svg><div id="mapMarkers"></div><div class="map-legend"><span>⌂ Wache</span><span>✚ Einsatz</span><span>🚒 Fahrzeug</span></div></div>
+      </section>
+
+      <section id="tab-wachen" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">INFRASTRUKTUR</p><h1>Wachen</h1><p class="muted">Baue deine Organisation auf und statte jede Wache aus.</p></div><button class="primary" id="placeStation2">＋ Neue Wache</button></div>
+        <div id="stationList" class="card-grid"></div>
+      </section>
+
+      <section id="tab-flotte" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">FUHRPARK</p><h1>Fahrzeuge</h1><p class="muted">Fahrzeuge werden einer Wache zugeordnet und benötigen geeignetes Personal.</p></div></div>
+        <div id="vehicleList" class="panel"></div>
+      </section>
+
+      <section id="tab-personal" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">PERSONALMANAGEMENT</p><h1>Personal</h1><p class="muted">Personal einstellen, zuweisen und weiterqualifizieren.</p></div><button class="primary" id="hireStaff">＋ Personal einstellen</button></div>
+        <div id="staffList" class="panel"></div>
+      </section>
+
+      <section id="tab-aufgaben" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">FORTSCHRITT</p><h1>Aufgaben & Erfolge</h1><p class="muted">Aufgaben haben keine Ablauf- oder Countdown-Fristen.</p></div></div>
+        <div class="card-grid"><article class="panel"><p class="eyebrow">LANGFRISTIG</p><h2>Die erste Alarmierung</h2><p class="muted">Schließe deinen ersten Einsatz erfolgreich ab.</p><div class="progress"><i id="taskProgress"></i></div><small id="taskStatus">0 / 1 Einsätze abgeschlossen</small></article><article class="panel"><p class="eyebrow">TÄGLICHE MOTIVATION</p><h2>Anwesenheitsbonus</h2><p class="muted">Melde dich täglich an und schließe mindestens einen Einsatz ab, um deine Streak fortzuführen.</p><b id="streak">Streak: 1 Tag</b></article><article class="panel"><p class="eyebrow">AUSZEICHNUNG</p><h2>Erste Lage gemeistert</h2><p class="muted">Deine erste erfolgreiche Einsatzbearbeitung wird hier vermerkt.</p><span class="pill">Noch offen</span></article></div>
+      </section>
+
+      <section id="tab-statistik" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">AUSWERTUNG</p><h1>Statistik</h1><p class="muted">Deine Leitstelle im Überblick.</p></div></div>
+        <div class="metric-grid"><article class="metric"><small>Abgeschlossene Einsätze</small><strong id="completedCount">0</strong></article><article class="metric"><small>Gebäude</small><strong id="stationCount">0</strong></article><article class="metric"><small>Fahrzeuge</small><strong id="vehicleCount">0</strong></article><article class="metric"><small>Personal</small><strong id="staffCount">0</strong></article></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="stationDialog"><form method="dialog" id="stationForm"><div class="dialog-head"><div><p class="eyebrow">INFRASTRUKTUR</p><h2>Neue Wache errichten</h2></div><button class="icon-btn close" value="cancel">✕</button></div><label class="field-label">Organisation</label><div class="org-select"><label><input type="radio" name="org" value="Feuerwehr" checked><span>🚒 Feuerwehr</span></label><label><input type="radio" name="org" value="Rettungsdienst"><span>🚑 Rettungsdienst</span></label><label><input type="radio" name="org" value="Polizei"><span>🚓 Polizei</span></label></div><label class="field-label" for="stationName">Name der Wache</label><input id="stationName" required maxlength="40" placeholder="z. B. Feuerwache Nord"><label class="field-label" for="starterVehicle">Erstes Fahrzeug (wird zusätzlich berechnet)</label><select id="starterVehicle"></select><p class="price-line">Baukosten <b>1.000 ELOS</b> + Fahrzeugpreis</p><button class="primary full" value="default">Wache errichten</button></form></dialog>
+
+  <dialog id="incidentDialog"><div class="dialog-head"><div><p class="eyebrow">EINSATZLAGE</p><h2 id="incidentTitle">Einsatz</h2></div><button class="icon-btn close" id="closeIncident">✕</button></div><p id="incidentDescription" class="muted"></p><div class="progress"><i id="incidentProgress"></i></div><div class="detail-grid"><span>Status</span><b id="incidentStatus">Offen</b><span>Benötigte Kräfte</span><b id="incidentNeeds">LF 10</b><span>Geschätzte Restzeit</span><b id="incidentTime">–</b></div><div class="divider"></div><button class="primary full" id="dispatchIncident">Passende Kräfte alarmieren</button><button class="secondary full" id="completeIncident">Einsatz simuliert abschließen</button></dialog>
+
+  <dialog id="callDialog"><div class="dialog-head"><div><p class="eyebrow">EINGEHENDER NOTRUF</p><h2>Notrufannahme</h2></div><button class="icon-btn close" id="closeCall">✕</button></div><div class="call-transcript" id="callTranscript"></div><label class="field-label" for="callQuestion">Rückfrage / Lageergänzung</label><select id="callQuestion"><option>Gibt es Verletzte?</option><option>Ist Rauch oder Feuer sichtbar?</option><option>Wie viele Personen sind betroffen?</option><option>Ist die Einsatzstelle erreichbar?</option></select><button class="secondary full" id="askQuestion">Rückfrage stellen</button><button class="primary full" id="createFromCall">Einsatz aus Notruf erstellen</button></dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
